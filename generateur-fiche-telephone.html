@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Générateur de fiche téléphone</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+
+/*!
+ * Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com
+ * License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License)
+ * Copyright 2024 Fonticons, Inc.
+ */@font-face{font-family:"FontAwesome";font-display:block;src:url(https://ka-f.fontawesome.com/releases/v6.7.2/webfonts/free-fa-solid-900.woff2) format("woff2"),url(https://ka-f.fontawesome.com/releases/v6.7.2/webfonts/free-fa-solid-900.ttf) format("truetype")}@font-face{font-family:"FontAwesome";font-display:block;src:url(https://ka-f.fontawesome.com/releases/v6.7.2/webfonts/free-fa-brands-400.woff2) format("woff2"),url(https://ka-f.fontawesome.com/releases/v6.7.2/webfonts/free-fa-brands-400.ttf) format("truetype")}@font-face{font-family:"FontAwesome";font-display:block;src:url(https://ka-f.fontawesome.com/releases/v6.7.2/webfonts/free-fa-regular-400.woff2) format("woff2"),url(https://ka-f.fontawesome.com/releases/v6.7.2/webfonts/free-fa-regular-400.ttf) format("truetype");unicode-range:u+f003,u+f006,u+f014,u+f016-f017,u+f01a-f01b,u+f01d,u+f022,u+f03e,u+f044,u+f046,u+f05c-f05d,u+f06e,u+f070,u+f087-f088,u+f08a,u+f094,u+f096-f097,u+f09d,u+f0a0,u+f0a2,u+f0a4-f0a7,u+f0c5,u+f0c7,u+f0e5-f0e6,u+f0eb,u+f0f6-f0f8,u+f10c,u+f114-f115,u+f118-f11a,u+f11c-f11d,u+f133,u+f147,u+f14e,u+f150-f152,u+f185-f186,u+f18e,u+f190-f192,u+f196,u+f1c1-f1c9,u+f1d9,u+f1db,u+f1e3,u+f1ea,u+f1f7,u+f1f9,u+f20a,u+f247-f248,u+f24a,u+f24d,u+f255-f25b,u+f25d,u+f271-f274,u+f278,u+f27b,u+f28c,u+f28e,u+f29c,u+f2b5,u+f2b7,u+f2ba,u+f2bc,u+f2be,u+f2c0-f2c1,u+f2c3,u+f2d0,u+f2d2,u+f2d4,u+f2dc}@font-face{font-family:"FontAwesome";font-display:block;src:url(https://ka-f.fontawesome.com/releases/v6.7.2/webfonts/free-fa-v4compatibility.woff2) format("woff2"),url(https://ka-f.fontawesome.com/releases/v6.7.2/webfonts/free-fa-v4compatibility.ttf) format("truetype");unicode-range:u+f041,u+f047,u+f065-f066,u+f07d-f07e,u+f080,u+f08b,u+f08e,u+f090,u+f09a,u+f0ac,u+f0ae,u+f0b2,u+f0d0,u+f0d6,u+f0e4,u+f0ec,u+f10a-f10b,u+f123,u+f13e,u+f148-f149,u+f14c,u+f156,u+f15e,u+f160-f161,u+f163,u+f175-f178,u+f195,u+f1f8,u+f219,u+f27a}
+ 
+/* ==========================================================================
+   THEME « Liquid Glass » : mêmes couleurs, verre et arrondis que Suivi-RP (docs/css/theme.css).
+   ========================================================================== */
+:root{
+  --bg:#f4f3fb; --blob-1:#ffd6ea; --blob-2:#d3e4ff; --blob-3:#e2d8ff; --blob-4:#d6f5ec;
+  --text:#1d1d28; --muted:#6c6c7e;
+  --accent:#7a5af8; --accent-2:#a46bff; --accent-soft:rgba(122,90,248,.14);
+  --ok:#17794b; --warn:#9a5b00; --danger:#d6453d;
+  --glass:rgba(255,255,255,.5); --glass-strong:rgba(255,255,255,.74); --glass-solid:rgba(255,255,255,.94);
+  --glass-hover:#fff; --row-hover:rgba(122,90,248,.09);
+  --glass-border:rgba(255,255,255,.8); --glass-line:rgba(40,40,80,.09); --field-line:rgba(40,40,80,.13);
+  --glass-shadow:0 12px 32px rgba(70,60,140,.12),0 2px 6px rgba(70,60,140,.06);
+  --specular:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 1px rgba(255,255,255,.35);
+  --blur:blur(26px) saturate(180%);
+  --radius:20px; --radius-small:12px;
+  --ease:cubic-bezier(.2,.8,.2,1); --transition:.22s var(--ease);
+  --chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%236c6c7e' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box;}
+[hidden]{display:none !important;}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+body{
+  margin:0; color:var(--text); font-family:Inter,system-ui,sans-serif; font-size:13px; line-height:1.5;
+  background:
+    radial-gradient(55rem 38rem at 8% -8%,var(--blob-1),transparent 62%),
+    radial-gradient(50rem 36rem at 100% 2%,var(--blob-2),transparent 58%),
+    radial-gradient(52rem 38rem at 55% 112%,var(--blob-3),transparent 62%),
+    radial-gradient(40rem 30rem at -5% 85%,var(--blob-4),transparent 60%),
+    var(--bg);
+  background-attachment:fixed;
+}
+button,input,select,textarea{font-family:inherit;}
+a{color:var(--accent);}
+h1,h2,h3{letter-spacing:-.02em;line-height:1.2;}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:2px;}
+.icon{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+
+@keyframes pop{from{opacity:0;transform:scale(.94) translateY(8px);}to{opacity:1;transform:none;}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  :root{--glass:rgba(255,255,255,.9);--glass-strong:rgba(255,255,255,.97);}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;}}
+
+/* Variables du téléphone (inchangées) */
+:root{--text2:#f1ecf5;--phonetext:#f1ecf5;--font3:'Poppins',sans-serif;--bg3:#171219;--back2:#221c29;--borderzer:1px solid rgba(255,255,255,.08);--bg1:#171219;--bg4:#171219;--bg6:rgba(255,255,255,.08);
+  --transp7:rgba(241,236,245,.7);--transp9:rgba(255,255,255,.08);--transp10:rgba(255,255,255,.55);--transp11:#14101a;--transp12:rgba(255,255,255,.04);}
+html,body{max-width:100%;}
+body{min-height:100vh;}
+
+
+.layout{display:grid;grid-template-columns:minmax(270px,310px) minmax(0,1fr) minmax(320px,370px);gap:16px;max-width:1344px;margin:0 auto;padding:18px 12px 60px;align-items:start;}
+.layout>*{min-width:0;}
+
+/* ---------- Cartes ---------- */
+.panel{background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--glass-shadow),var(--specular);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);}
+.panel+.panel{margin-top:16px;}
+.panel h2,.preview-summary{margin:0 0 5px;font-size:16px;font-weight:650;letter-spacing:-.02em;}
+.panel .hint{font-size:12px;color:var(--muted);margin:0 0 14px;line-height:1.5;}
+
+/* ---------- Champs ---------- */
+label{display:block;font-size:12px;font-weight:550;color:var(--muted);margin:13px 0 5px;}
+input[type=text],input[type=url],textarea,select{width:100%;min-width:0;padding:9px 13px;border:1px solid var(--field-line);border-radius:var(--radius-small);background:var(--glass);color:var(--text);font-size:13px;resize:vertical;
+  box-shadow:inset 0 1px 3px rgba(60,50,120,.06);transition:box-shadow var(--transition),background var(--transition);}
+input:focus,textarea:focus,select:focus{outline:none;background-color:var(--glass-strong);border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);}
+::placeholder{color:var(--muted);opacity:.85;}
+select{-webkit-appearance:none;appearance:none;cursor:pointer;background-image:var(--chevron);background-repeat:no-repeat;background-position:right 13px center;background-size:10px;padding-right:32px;}
+select option{background:var(--bg);color:var(--text);}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.colorfield{display:flex;flex-direction:column;align-items:center;gap:5px;}
+.colorfield span{font-size:12px;color:var(--muted);}
+.colorfield input[type=color]{-webkit-appearance:none;appearance:none;width:42px;height:42px;padding:0;border-radius:50%;cursor:pointer;background:none;overflow:hidden;border:2px solid rgba(255,255,255,.92);box-shadow:0 3px 10px rgba(40,30,90,.25);transition:transform var(--transition);}
+.colorfield input[type=color]:hover{transform:scale(1.08);}
+.colorfield input::-webkit-color-swatch-wrapper{padding:0;}
+.colorfield input::-webkit-color-swatch{border:0;}
+.colorfield input::-moz-color-swatch{border:0;}
+.check-row{display:flex;align-items:center;gap:8px;margin:11px 0 0;cursor:pointer;}
+.check-row input{accent-color:var(--accent);width:16px;height:16px;margin:0;cursor:pointer;}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+
+/* ---------- Boutons ---------- */
+.btn-add,.btn-mini,.emoji-insert-btn,#copyBtn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:999px;cursor:pointer;white-space:nowrap;font-weight:600;font-size:12.5px;padding:8px 14px;
+  border:1px solid var(--glass-border);background:var(--glass-strong);color:var(--text);box-shadow:0 2px 8px rgba(70,60,140,.12),var(--specular);transition:transform var(--transition),background var(--transition),box-shadow var(--transition);}
+.btn-add:hover,.btn-mini:hover,.emoji-insert-btn:hover,#copyBtn:hover{transform:translateY(-1px);background:var(--glass-hover);}
+.btn-add:active,.btn-mini:active,.emoji-insert-btn:active,#copyBtn:active{transform:scale(.97);}
+.btn-add,.btn-mini.primary,#copyBtn,.btn-add:hover,.btn-mini.primary:hover,#copyBtn:hover{background:linear-gradient(135deg,var(--accent-2),var(--accent));border-color:rgba(255,255,255,.35);color:#fff;box-shadow:0 5px 14px rgba(122,90,248,.34),inset 0 1px 0 rgba(255,255,255,.45);}
+.btn-add{width:100%;margin-top:16px;padding:11px;font-size:13.5px;}
+:root #copyBtn.copied{background:#17794b;box-shadow:none;}
+.preset-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;}
+.btn-mini{flex:1 1 auto;padding:8px 10px;}
+.btn-mini.danger{color:var(--danger);}
+
+/* ---------- Blocs de la conversation ---------- */
+.blocks-header,.code-panel .head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;}
+.blocks-header h2,.code-panel h2{margin:0;}
+.count-badge{font-size:12px;font-weight:600;padding:3px 11px;border-radius:999px;background:var(--accent-soft);color:var(--accent);white-space:nowrap;}
+.empty-state{border:1.5px dashed var(--field-line);border-radius:var(--radius);padding:30px 18px;text-align:center;color:var(--muted);}
+.block-card{background:var(--glass-strong);border:1px solid var(--glass-border);border-radius:18px;padding:11px 14px 14px;margin-bottom:10px;box-shadow:0 2px 8px rgba(70,60,140,.08),var(--specular);transition:opacity .15s;}
+.block-card.dragging{opacity:.35;}
+.block-card-top{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+.drag-handle{cursor:grab;color:var(--muted);font-size:16px;padding:4px 2px;display:flex;}
+.block-card-actions{margin-left:auto;display:flex;gap:3px;}
+.icon-btn{width:30px;height:30px;padding:0;border-radius:50%;border:0;background:transparent;color:var(--muted);font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background var(--transition),color var(--transition);}
+.icon-btn:hover{background:var(--row-hover);color:var(--accent);}
+.icon-btn.danger:hover{background:rgba(214,69,61,.12);color:var(--danger);}
+.block-card label{margin:8px 0 4px;}
+.block-card textarea{min-height:44px;}
+/* type du bloc : pastille teintée, comme les personnages de Suivi-RP */
+.type-select-wrap{--t:#6c6c7e;position:relative;min-width:0;display:inline-flex;border-radius:13px;color:color-mix(in srgb,var(--t) 78%,#000);background:color-mix(in srgb,var(--t) 20%,transparent);}
+.type-action{--t:#7a5af8;} .type-sent{--t:#c02971;} .type-received{--t:#3273d9;} .type-media{--t:#1f9d63;} .type-audio{--t:#c77a0a;}
+select.type-select{width:auto;border:0;background-color:transparent;box-shadow:none;color:inherit;font-size:12px;font-weight:650;padding:7px 28px 7px 12px;border-radius:13px;background-position:right 11px center;background-size:9px;}
+.emoji-field-group{display:flex;flex-direction:column;gap:7px;}
+.emoji-row{display:flex;gap:7px;}
+.emoji-row .emoji-url{flex:1;font-size:12px;padding:7px 12px;}
+.emoji-insert-btn{flex-shrink:0;font-size:12px;padding:7px 12px;}
+
+/* ---------- Aperçu + code ---------- */
+.col-preview{position:sticky;top:18px;}
+.panel.preview-details{padding:0;overflow:hidden;}
+.preview-summary{cursor:pointer;margin:0;padding:16px 20px;list-style:none;display:flex;align-items:center;justify-content:space-between;}
+.preview-summary>span{display:flex;align-items:center;gap:8px;}
+.preview-summary::-webkit-details-marker{display:none;}
+.preview-summary::after{content:"";width:11px;height:7px;background:var(--chevron) center/contain no-repeat;transition:transform var(--transition);}
+.preview-details[open] .preview-summary::after{transform:rotate(180deg);}
+/* contour clair autour du téléphone */
+.preview-wrap{margin:0 12px 12px;padding:10px;border-radius:26px;background:#ebe8f5;}
+/* derrière les transparences du téléphone : gris clair à peine mauve (le forum est en #d6c5f0) */
+#pv_frame{display:block;width:100%;border:none;border-radius:21px;background:#dbd7e4;color-scheme:light;}
+textarea#output{height:240px;font-family:'JetBrains Mono',monospace;font-size:11px;line-height:1.55;color:var(--muted);}
+
+/* ---------- Messages et menu de mise en forme ---------- */
+#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,10px);z-index:9999;width:max-content;max-width:min(420px,calc(100% - 32px));padding:10px 18px;border-radius:22px;text-align:center;font-weight:550;
+  background:var(--glass-solid);border:1px solid var(--glass-border);box-shadow:var(--glass-shadow),var(--specular);opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;}
+#toast.show{opacity:1;transform:translate(-50%,0);}
+#toast.warn{color:var(--warn);}
+#fmtMenu{position:fixed;z-index:10000;min-width:210px;display:none;padding:6px;border-radius:var(--radius);background:var(--glass-solid);border:1px solid var(--glass-border);box-shadow:var(--glass-shadow),var(--specular);}
+#fmtMenu.open{display:block;}
+#fmtMenu button{display:flex;align-items:center;gap:10px;width:100%;padding:8px 11px;border:0;border-radius:13px;background:transparent;color:var(--text);font-size:13px;text-align:left;cursor:pointer;}
+#fmtMenu button:hover{background:var(--row-hover);}
+#fmtMenu .ico{width:22px;text-align:center;color:var(--muted);}
+#fmtMenu .kbd{margin-left:auto;font-size:11px;color:var(--muted);font-family:'JetBrains Mono',monospace;}
+#fmtMenu hr{border:0;border-top:1px solid var(--glass-line);margin:5px 8px;}
+
+@media (max-width:1080px){.layout{grid-template-columns:minmax(0,1fr);} .col-preview{order:-1;position:static;}}
+@media (max-width:640px){
+  .panel{padding:16px;}
+  input[type=text],input[type=url],textarea,select{font-size:16px;}
+  .emoji-row{flex-wrap:wrap;} .emoji-row .emoji-url{flex:1 1 140px;}
+}
+</style>
+</head>
+<body>
+
+
+<div class="layout">
+
+  <!-- COLONNE 1 : réglages -->
+  <div class="col-settings">
+    <div class="panel">
+      <h2>Presets de personnage</h2>
+      <p class="hint">Enregistre l'identité du fil + le correspondant (couleurs, photo, prénom, texte du bas) pour les rappeler en un clic. L'heure n'est jamais incluse dans un preset.</p>
+
+      <label>Preset enregistré</label>
+      <select id="presetSelect">
+        <option value="">— Choisir un preset —</option>
+      </select>
+      <div class="preset-row">
+        <button type="button" id="presetLoadBtn" class="btn-mini primary">Charger</button>
+        <button type="button" id="presetSaveBtn" class="btn-mini">Enregistrer</button>
+        <button type="button" id="presetDeleteBtn" class="btn-mini danger">Supprimer</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Identité du fil</h2>
+      <p class="hint">L'identifiant sert à isoler les couleurs de cette fiche si plusieurs téléphones apparaissent sur la même page.</p>
+
+      <label>Nom du personnage (case couleur)</label>
+      <input type="text" id="f_id" value="nomdupersonnage">
+      <p class="hint" style="margin-top:6px;">C'est le texte utilisé après le "#" dans la balise &lt;style&gt; en bas du code, exactement comme dans ton modèle d'origine. Ça ne touche à rien d'autre.</p>
+
+      <label>Couleurs du thème</label>
+      <div class="row3">
+        <div class="colorfield"><input type="color" id="f_c1" value="#ff4d76"><span>couleur 1</span></div>
+        <div class="colorfield"><input type="color" id="f_c2" value="#da002f"><span>couleur 2</span></div>
+        <div class="colorfield"><input type="color" id="f_c3" value="#9e002b"><span>couleur 3</span></div>
+      </div>
+
+      <label>Heure affichée</label>
+      <input type="text" id="f_heure" value="10:00">
+    </div>
+
+    <div class="panel">
+      <h2>Correspondant</h2>
+      <label>Photo de profil (URL)</label>
+      <input type="url" id="f_img" placeholder="https://...">
+
+      <label>Prénom / pseudo</label>
+      <div class="emoji-field-group">
+        <input type="text" id="f_prenom" class="emoji-target" placeholder="Prénom">
+        <div class="emoji-row">
+          <input type="url" class="emoji-url" placeholder="URL de l'emoji à insérer">
+          <button type="button" class="emoji-insert-btn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></svg>Insérer</button>
+        </div>
+      </div>
+
+      <label>Texte de la barre du bas</label>
+      <input type="text" id="f_bottom" value="type a message">
+    </div>
+  </div>
+
+  <!-- COLONNE 2 : blocs -->
+  <div class="col-blocks">
+    <div class="panel">
+      <h2>Ajouter un bloc</h2>
+      <label>Type de bloc</label>
+      <select id="f_type">
+        <option value="action">Action / didascalie</option>
+        <option value="msg_sent">Message — vous</option>
+        <option value="msg_received">Message — correspondant</option>
+        <option value="img_sent">Image envoyée</option>
+        <option value="img_received">Image reçue</option>
+        <option value="video_sent">Vidéo envoyée</option>
+        <option value="video_received">Vidéo reçue</option>
+        <option value="audio_sent">Message vocal envoyé</option>
+        <option value="audio_received">Message vocal reçu</option>
+      </select>
+
+      <div id="dynamicFields"></div>
+
+      <button class="btn-add" id="addBtn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Ajouter ce bloc à la suite</button>
+    </div>
+
+    <div class="panel">
+      <div class="blocks-header">
+        <h2 style="margin:0;">Blocs de la conversation</h2>
+        <span class="count-badge" id="countBadge">0 bloc</span>
+      </div>
+      <p class="hint">Glissez-déposez la poignée ou utilisez les flèches pour changer l'ordre d'apparition.</p>
+      <div id="blockList"></div>
+    </div>
+  </div>
+
+  <!-- COLONNE 3 : aperçu + code -->
+  <div class="col-preview">
+    <details class="panel preview-details" id="previewDetails" open>
+      <summary class="preview-summary"><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>Aperçu téléphone</span></summary>
+      <div class="preview-wrap">
+        <iframe id="pv_frame" title="Aperçu téléphone" scrolling="no"></iframe>
+      </div>
+    </details>
+
+    <div class="panel code-panel">
+      <div class="head">
+        <h2 style="margin:0;">Code à copier</h2>
+        <button id="copyBtn">Copier le code</button>
+      </div>
+      <textarea id="output" readonly></textarea>
+    </div>
+  </div>
+
+</div>
+
+<div id="toast"></div>
+
+<div id="fmtMenu" role="menu">
+  <button type="button" data-tag="b"><span class="ico"><b>B</b></span>Gras<span class="kbd">Ctrl+B</span></button>
+  <button type="button" data-tag="i"><span class="ico"><i>I</i></span>Italique<span class="kbd">Ctrl+I</span></button>
+  <button type="button" data-tag="u"><span class="ico"><u>U</u></span>Souligné<span class="kbd">Ctrl+U</span></button>
+  <button type="button" data-tag="s"><span class="ico"><s>S</s></span>Barré</button>
+  <button type="button" data-tag="tw"><span class="ico" style="filter:blur(1.2px)">tw</span>Flou (tw)<span class="kbd">Ctrl+⇧+F</span></button>
+  <hr>
+  <button type="button" data-tag="__clear"><span class="ico">⌫</span>Retirer la mise en forme</button>
+</div>
+
+<script>
+let blocks = [];
+let dragIndex = null;
+
+const typeMeta = {
+  action:         {label:'Action', tag:'type-action'},
+  msg_sent:       {label:'Message · vous', tag:'type-sent'},
+  msg_received:   {label:'Message · correspondant', tag:'type-received'},
+  img_sent:       {label:'Image envoyée', tag:'type-media'},
+  img_received:   {label:'Image reçue', tag:'type-media'},
+  video_sent:     {label:'Vidéo envoyée', tag:'type-media'},
+  video_received: {label:'Vidéo reçue', tag:'type-media'},
+  audio_sent:     {label:'Vocal envoyé', tag:'type-audio'},
+  audio_received: {label:'Vocal reçu', tag:'type-audio'},
+};
+
+function uid(){ return 'b'+Math.random().toString(36).slice(2,9); }
+
+// ---------- TOAST ----------
+let toastTimeout = null;
+function showToast(msg, warn=false){
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.toggle('warn', warn);
+  el.classList.add('show');
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(()=>{ el.classList.remove('show'); }, 3200);
+}
+
+function defaultDataFor(type){
+  if(type==='action') return {text:'action ou didascalie'};
+  if(type==='msg_sent' || type==='msg_received') return {text:'votre message'};
+  if(type==='img_sent' || type==='img_received') return {url:'', tw:false};
+  if(type==='video_sent' || type==='video_received') return {url:'', tw:false};
+  if(type==='audio_sent' || type==='audio_received') return {duration:'1m30', transcript:''};
+  return {};
+}
+
+// ---------- FORMULAIRE D'AJOUT ----------
+const typeSelect = document.getElementById('f_type');
+const dynamicFields = document.getElementById('dynamicFields');
+
+function renderDynamicFields(){
+  const type = typeSelect.value;
+  let html = '';
+  if(type==='action'){
+    html += `<label>Texte de l'action</label>
+    <div class="emoji-field-group">
+      <textarea id="df_text" class="emoji-target" placeholder="dandelion enter the chat">action ou didascalie</textarea>
+      <div class="emoji-row">
+        <input type="url" class="emoji-url" placeholder="URL de l'emoji à insérer">
+        <button type="button" class="emoji-insert-btn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></svg>Insérer</button>
+      </div>
+    </div>`;
+  } else if(type==='msg_sent' || type==='msg_received'){
+    html += `<label>Texte du message</label>
+    <div class="emoji-field-group">
+      <textarea id="df_text" class="emoji-target" placeholder="votre message">votre message</textarea>
+      <div class="emoji-row">
+        <input type="url" class="emoji-url" placeholder="URL de l'emoji à insérer">
+        <button type="button" class="emoji-insert-btn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></svg>Insérer</button>
+      </div>
+    </div>`;
+  } else if(type==='img_sent' || type==='img_received'){
+    html += `<label>URL de l'image</label><input type="url" id="df_url" placeholder="https://...">`;
+    html += `<label class="check-row"><input type="checkbox" id="df_tw"> Flouter jusqu'au survol (tw)</label>`;
+  } else if(type==='video_sent' || type==='video_received'){
+    html += `<label>URL de la vidéo</label><input type="url" id="df_url" placeholder="https://....mp4">`;
+    html += `<label class="check-row"><input type="checkbox" id="df_tw"> Flouter jusqu'au survol (tw)</label>`;
+  } else if(type==='audio_sent' || type==='audio_received'){
+    html += `<label>Durée affichée</label><input type="text" id="df_duration" value="1m30">`;
+    html += `<label>Retranscription</label><textarea id="df_transcript" class="fmt-target" placeholder="ce qui est dit dans l'audio"></textarea>`;
+  }
+  dynamicFields.innerHTML = html;
+}
+typeSelect.addEventListener('change', renderDynamicFields);
+renderDynamicFields();
+
+document.getElementById('addBtn').addEventListener('click', ()=>{
+  const type = typeSelect.value;
+  const data = defaultDataFor(type);
+  if(type==='action'){
+    data.text = document.getElementById('df_text').value || data.text;
+  } else if(type==='msg_sent' || type==='msg_received'){
+    data.text = document.getElementById('df_text').value || data.text;
+  } else if(type==='img_sent' || type==='img_received' || type==='video_sent' || type==='video_received'){
+    data.url = document.getElementById('df_url').value;
+    data.tw = document.getElementById('df_tw').checked;
+  } else if(type==='audio_sent' || type==='audio_received'){
+    data.duration = document.getElementById('df_duration').value || data.duration;
+    data.transcript = document.getElementById('df_transcript').value;
+  }
+  blocks.push({id:uid(), type, data});
+  renderAll();
+  renderDynamicFields();
+});
+
+// ---------- LISTE DES BLOCS ----------
+const blockList = document.getElementById('blockList');
+const countBadge = document.getElementById('countBadge');
+
+function fieldsHtmlFor(block){
+  const d = block.data;
+  if(block.type==='action'){
+    return `<label>Texte</label>
+    <div class="emoji-field-group">
+      <textarea data-field="text" class="emoji-target">${escapeHtml(d.text)}</textarea>
+      <div class="emoji-row">
+        <input type="url" class="emoji-url" placeholder="URL de l'emoji à insérer">
+        <button type="button" class="emoji-insert-btn" title="Insérer l'emoji" aria-label="Insérer l'emoji"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></svg></button>
+      </div>
+    </div>`;
+  }
+  if(block.type==='msg_sent' || block.type==='msg_received'){
+    return `<label>Texte</label>
+    <div class="emoji-field-group">
+      <textarea data-field="text" class="emoji-target">${escapeHtml(d.text)}</textarea>
+      <div class="emoji-row">
+        <input type="url" class="emoji-url" placeholder="URL de l'emoji à insérer">
+        <button type="button" class="emoji-insert-btn" title="Insérer l'emoji" aria-label="Insérer l'emoji"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></svg></button>
+      </div>
+    </div>`;
+  }
+  if(block.type==='img_sent' || block.type==='img_received' || block.type==='video_sent' || block.type==='video_received'){
+    return `<label>URL</label><input type="url" data-field="url" value="${escapeAttr(d.url)}">
+    <label class="check-row"><input type="checkbox" data-field="tw" ${d.tw ? 'checked' : ''}> Flouter jusqu'au survol (tw)</label>`;
+  }
+  if(block.type==='audio_sent' || block.type==='audio_received'){
+    return `<div class="field-row">
+      <div><label>Durée</label><input type="text" data-field="duration" value="${escapeAttr(d.duration)}"></div>
+    </div>
+    <label>Retranscription</label><textarea data-field="transcript" class="fmt-target">${escapeHtml(d.transcript)}</textarea>`;
+  }
+  return '';
+}
+
+function renderBlocks(){
+  countBadge.textContent = blocks.length + (blocks.length>1 ? ' blocs' : ' bloc');
+  if(blocks.length===0){
+    blockList.innerHTML = `<div class="empty-state">Aucun bloc pour l'instant.<br>Ajoutez-en un ci-dessus.</div>`;
+    return;
+  }
+  blockList.innerHTML = blocks.map((b,i)=>{
+    const meta = typeMeta[b.type];
+    const options = Object.entries(typeMeta).map(([t,m])=>
+      `<option value="${t}" ${t===b.type ? 'selected' : ''}>${m.label}</option>`).join('');
+    return `<div class="block-card" data-index="${i}">
+      <div class="block-card-top">
+        <span class="drag-handle" title="Glisser pour déplacer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/></svg></span>
+        <span class="type-select-wrap ${meta.tag}" title="Changer le type de ce bloc">
+          <select class="type-select">${options}</select>
+        </span>
+        <div class="block-card-actions">
+          <button class="icon-btn" data-action="up" title="Monter" aria-label="Monter"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+          <button class="icon-btn" data-action="down" title="Descendre" aria-label="Descendre"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <button class="icon-btn danger" data-action="del" title="Supprimer" aria-label="Supprimer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>
+        </div>
+      </div>
+      ${fieldsHtmlFor(b)}
+    </div>`;
+  }).join('');
+
+  // field edits
+  blockList.querySelectorAll('.block-card').forEach(card=>{
+    const idx = parseInt(card.dataset.index);
+    card.querySelectorAll('[data-field]').forEach(inp=>{
+      inp.addEventListener(inp.type==='checkbox' ? 'change' : 'input', ()=>{
+        blocks[idx].data[inp.dataset.field] = inp.type==='checkbox' ? inp.checked : inp.value;
+        renderPreview();
+        renderCode();
+      });
+    });
+    // changement de type du bloc sans le recréer
+    card.querySelector('.type-select').addEventListener('change', (e)=>{
+      changeBlockType(idx, e.target.value);
+    });
+    // le glisser-déposer ne s'active que depuis la poignée, pour que la sélection
+    // de texte à la souris dans les champs fonctionne normalement
+    const handle = card.querySelector('.drag-handle');
+    handle.addEventListener('mousedown', ()=>{ card.draggable = true; });
+    handle.addEventListener('mouseup', ()=>{ card.draggable = false; });
+    card.querySelectorAll('.icon-btn').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const action = btn.dataset.action;
+        if(action==='up' && idx>0){ [blocks[idx-1],blocks[idx]]=[blocks[idx],blocks[idx-1]]; renderAll(); }
+        if(action==='down' && idx<blocks.length-1){ [blocks[idx+1],blocks[idx]]=[blocks[idx],blocks[idx+1]]; renderAll(); }
+        if(action==='del'){ blocks.splice(idx,1); renderAll(); }
+      });
+    });
+    card.addEventListener('dragstart', ()=>{ dragIndex=idx; card.classList.add('dragging'); });
+    card.addEventListener('dragend', ()=>{ card.classList.remove('dragging'); card.draggable = false; });
+    card.addEventListener('dragover', (e)=>{ e.preventDefault(); });
+    card.addEventListener('drop', (e)=>{
+      e.preventDefault();
+      if(dragIndex===null || dragIndex===idx) return;
+      const moved = blocks.splice(dragIndex,1)[0];
+      blocks.splice(idx,0,moved);
+      dragIndex=null;
+      renderAll();
+    });
+  });
+}
+
+// ---------- CHANGEMENT DE TYPE D'UN BLOC ----------
+// On garde tout ce qui peut l'être : le texte passe d'un message à une action (et inversement),
+// l'URL passe d'une image à une vidéo, et texte <-> retranscription pour les vocaux.
+const TEXT_TYPES = ['action','msg_sent','msg_received'];
+const AUDIO_TYPES = ['audio_sent','audio_received'];
+
+function changeBlockType(idx, newType){
+  const b = blocks[idx];
+  if(!b || b.type===newType) return;
+  const oldType = b.type;
+  const old = b.data;
+  const d = Object.assign(defaultDataFor(newType), old);
+  if(TEXT_TYPES.includes(oldType) && AUDIO_TYPES.includes(newType) && old.text){
+    d.transcript = old.text;
+  }
+  if(AUDIO_TYPES.includes(oldType) && TEXT_TYPES.includes(newType) && old.transcript){
+    d.text = old.transcript;
+  }
+  b.type = newType;
+  b.data = d;
+  renderAll();
+}
+
+// ---------- MISE EN FORME (clic droit / raccourcis) ----------
+const FMT_TAGS = ['b','i','u','s','tw'];
+const fmtMenu = document.getElementById('fmtMenu');
+let fmtTarget = null, fmtStart = 0, fmtEnd = 0;
+
+function isFmtField(el){
+  return el && el.matches && el.matches('.emoji-target, .fmt-target');
+}
+
+function applyFormat(el, tag, start, end){
+  const v = el.value;
+  let s = start ?? el.selectionStart, e = end ?? el.selectionEnd;
+  let inner = v.slice(s, e);
+  let out;
+  if(tag==='__clear'){
+    out = inner.replace(new RegExp(`</?(${FMT_TAGS.join('|')})>`, 'gi'), '');
+  } else {
+    // si la sélection est déjà entourée de cette balise, on l'enlève (bascule)
+    const open = `<${tag}>`, close = `</${tag}>`;
+    if(v.slice(s - open.length, s).toLowerCase()===open && v.slice(e, e + close.length).toLowerCase()===close){
+      el.value = v.slice(0, s - open.length) + inner + v.slice(e + close.length);
+      el.focus();
+      el.setSelectionRange(s - open.length, e - open.length);
+      el.dispatchEvent(new Event('input', {bubbles:true}));
+      return;
+    }
+    if(inner.toLowerCase().startsWith(open) && inner.toLowerCase().endsWith(close)){
+      out = inner.slice(open.length, inner.length - close.length);
+    } else {
+      out = open + inner + close;
+      // pas de sélection : on place le curseur entre les balises
+      if(s===e){
+        el.value = v.slice(0, s) + out + v.slice(e);
+        el.focus();
+        el.setSelectionRange(s + open.length, s + open.length);
+        el.dispatchEvent(new Event('input', {bubbles:true}));
+        return;
+      }
+    }
+  }
+  el.value = v.slice(0, s) + out + v.slice(e);
+  el.focus();
+  el.setSelectionRange(s, s + out.length);
+  el.dispatchEvent(new Event('input', {bubbles:true}));
+}
+
+function closeFmtMenu(){ fmtMenu.classList.remove('open'); fmtTarget = null; }
+
+document.addEventListener('contextmenu', (e)=>{
+  const el = e.target;
+  if(!isFmtField(el)) { closeFmtMenu(); return; }
+  // sans sélection, on laisse le menu normal du navigateur (copier/coller…)
+  if(el.selectionStart===el.selectionEnd) { closeFmtMenu(); return; }
+  e.preventDefault();
+  fmtTarget = el;
+  fmtStart = el.selectionStart;
+  fmtEnd = el.selectionEnd;
+  fmtMenu.classList.add('open');
+  const r = fmtMenu.getBoundingClientRect();
+  const x = Math.min(e.clientX, window.innerWidth - r.width - 8);
+  const y = Math.min(e.clientY, window.innerHeight - r.height - 8);
+  fmtMenu.style.left = Math.max(8, x) + 'px';
+  fmtMenu.style.top = Math.max(8, y) + 'px';
+});
+
+// mousedown + preventDefault : le champ ne perd pas sa sélection
+fmtMenu.addEventListener('mousedown', (e)=> e.preventDefault());
+fmtMenu.addEventListener('click', (e)=>{
+  const btn = e.target.closest('button[data-tag]');
+  if(!btn || !fmtTarget) return;
+  applyFormat(fmtTarget, btn.dataset.tag, fmtStart, fmtEnd);
+  closeFmtMenu();
+});
+document.addEventListener('mousedown', (e)=>{ if(!fmtMenu.contains(e.target)) closeFmtMenu(); });
+document.addEventListener('scroll', closeFmtMenu, true);
+window.addEventListener('blur', closeFmtMenu);
+
+document.addEventListener('keydown', (e)=>{
+  if(e.key==='Escape'){ closeFmtMenu(); return; }
+  const el = e.target;
+  if(!isFmtField(el) || !(e.ctrlKey || e.metaKey)) return;
+  const k = e.key.toLowerCase();
+  let tag = null;
+  if(!e.shiftKey && k==='b') tag = 'b';
+  else if(!e.shiftKey && k==='i') tag = 'i';
+  else if(!e.shiftKey && k==='u') tag = 'u';
+  else if(e.shiftKey && k==='f') tag = 'tw';
+  if(!tag) return;
+  e.preventDefault();
+  applyFormat(el, tag);
+});
+
+function escapeHtml(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function escapeAttr(s){ return (s||'').replace(/"/g,'&quot;'); }
+
+// ---------- EMOJIS INLINE ----------
+// Un emoji inséré dans un champ texte devient un petit code [emoji:URL] à cet endroit précis.
+// On peut en insérer plusieurs, n'importe où dans le texte, y compris à la suite les uns des autres.
+function insertEmojiShortcode(targetEl, url){
+  if(!url || !targetEl) return;
+  const start = targetEl.selectionStart ?? targetEl.value.length;
+  const end = targetEl.selectionEnd ?? targetEl.value.length;
+  const shortcode = `[emoji:${url}]`;
+  targetEl.value = targetEl.value.slice(0,start) + shortcode + targetEl.value.slice(end);
+  const newPos = start + shortcode.length;
+  targetEl.focus();
+  targetEl.setSelectionRange(newPos, newPos);
+  targetEl.dispatchEvent(new Event('input', {bubbles:true}));
+}
+
+document.addEventListener('click', (e)=>{
+  const btn = e.target.closest('.emoji-insert-btn');
+  if(!btn) return;
+  const group = btn.closest('.emoji-field-group');
+  if(!group) return;
+  const target = group.querySelector('.emoji-target');
+  const urlInput = group.querySelector('.emoji-url');
+  insertEmojiShortcode(target, urlInput.value.trim());
+  urlInput.value = '';
+  urlInput.focus();
+});
+
+// Un emoji peut être inséré n'importe où dans le texte pendant l'édition,
+// mais à l'affichage il est toujours replacé à la toute fin du bloc, jamais avant le texte.
+function shortcodeToImg(text){
+  text = text || '';
+  const emojiUrls = [];
+  const stripped = text.replace(/\[emoji:(.*?)\]/g, (m,url)=>{ emojiUrls.push(url); return ''; });
+  const imgsHtml = emojiUrls.map(url=> `<img src="${url}" />`).join('');
+  return stripped + imgsHtml;
+}
+
+// ---------- APERCU TELEPHONE ----------
+// CSS de base exact du téléphone (celui utilisé dans le code final généré),
+// injecté tel quel dans un iframe pour que l'aperçu soit fidèle à 100%.
+const BASE_PHONE_CSS = `/*!
+ * Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com
+ * License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License)
+ * Copyright 2024 Fonticons, Inc.
+ */@font-face{font-family:"FontAwesome";font-display:block;src:url(https://ka-f.fontawesome.com/releases/v6.7.2/webfonts/free-fa-solid-900.woff2) format("woff2"),url(https://ka-f.fontawesome.com/releases/v6.7.2/webfonts/free-fa-solid-900.ttf) format("truetype")}@font-face{font-family:"FontAwesome";font-display:block;src:url(https://ka-f.fontawesome.com/releases/v6.7.2/webfonts/free-fa-brands-400.woff2) format("woff2"),url(https://ka-f.fontawesome.com/releases/v6.7.2/webfonts/free-fa-brands-400.ttf) format("truetype")}@font-face{font-family:"FontAwesome";font-display:block;src:url(https://ka-f.fontawesome.com/releases/v6.7.2/webfonts/free-fa-regular-400.woff2) format("woff2"),url(https://ka-f.fontawesome.com/releases/v6.7.2/webfonts/free-fa-regular-400.ttf) format("truetype");unicode-range:u+f003,u+f006,u+f014,u+f016-f017,u+f01a-f01b,u+f01d,u+f022,u+f03e,u+f044,u+f046,u+f05c-f05d,u+f06e,u+f070,u+f087-f088,u+f08a,u+f094,u+f096-f097,u+f09d,u+f0a0,u+f0a2,u+f0a4-f0a7,u+f0c5,u+f0c7,u+f0e5-f0e6,u+f0eb,u+f0f6-f0f8,u+f10c,u+f114-f115,u+f118-f11a,u+f11c-f11d,u+f133,u+f147,u+f14e,u+f150-f152,u+f185-f186,u+f18e,u+f190-f192,u+f196,u+f1c1-f1c9,u+f1d9,u+f1db,u+f1e3,u+f1ea,u+f1f7,u+f1f9,u+f20a,u+f247-f248,u+f24a,u+f24d,u+f255-f25b,u+f25d,u+f271-f274,u+f278,u+f27b,u+f28c,u+f28e,u+f29c,u+f2b5,u+f2b7,u+f2ba,u+f2bc,u+f2be,u+f2c0-f2c1,u+f2c3,u+f2d0,u+f2d2,u+f2d4,u+f2dc}@font-face{font-family:"FontAwesome";font-display:block;src:url(https://ka-f.fontawesome.com/releases/v6.7.2/webfonts/free-fa-v4compatibility.woff2) format("woff2"),url(https://ka-f.fontawesome.com/releases/v6.7.2/webfonts/free-fa-v4compatibility.ttf) format("truetype");unicode-range:u+f041,u+f047,u+f065-f066,u+f07d-f07e,u+f080,u+f08b,u+f08e,u+f090,u+f09a,u+f0ac,u+f0ae,u+f0b2,u+f0d0,u+f0d6,u+f0e4,u+f0ec,u+f10a-f10b,u+f123,u+f13e,u+f148-f149,u+f14c,u+f156,u+f15e,u+f160-f161,u+f163,u+f175-f178,u+f195,u+f1f8,u+f219,u+f27a}
+ :root{--widthtlf:380px;--text:whitesmoke;--heightmensajes:auto;--radius:10px;--radiusimgheader:10px;--gradient:linear-gradient(90deg, var(--color1), var(--color2));} .telefono{border:var(--borderzer);overflow:hidden;border-radius:var(--radius);} .telefono0{margin: 0 auto;width: var(--widthtlf);padding: 10px;color:var(--text);font-family: var(--font3); background: var(--bg3);border: var(--borderzer);border-radius: 20px;} .header{background:var(--back2);border-bottom:var(--borderzer);display:flex;flex-direction:column;align-items:center;gap:10px;
+top{box-shadow: 0 0 50px var(--color1);margin-bottom: 20px;box-sizing: border-box;padding:5px 10px;background:var(--gradient);border-bottom:var(--borderzer);display:flex;width:100%;align-items:center;justify-content:space-between;font-size:13px;
+    left i{color:var(--text);animation: tilt-shaking 0.25s infinite;} i{font-size:15px;}} b{border-bottom:var(--borderzer);text-transform:uppercase;margin-bottom: 30px; grid-column: 2 / 6;} img{background: var(--gradient); width: 50px; height: 50px; object-fit: cover; display: flex; border-radius: var(--radiusimgheader); padding: 5px; border: var(--borderzer); margin-top: -15px; grid-column: 1 / 2;}} .bottom{background:var(--gradient);border-top:var(--borderzer);padding:10px;display:flex;justify-content:space-between;align-items:center;box-shadow: 0 0 100px var(--color1); txt{text-transform:uppercase;font-size:12px;letter-spacing:1px;opacity:0.5}} .mensajes{padding:20px;text-align: justify;height: var(--heightmensajes); min-height: 400px; overflow: auto;msj2 {border: var(--borderzer);background: -webkit-linear-gradient(50deg, var(--color1), var(--color2), var(--color3));border-radius: 0px var(--radius) var(--radius) var(--radius);text-align: justify;float: left;padding: 15px;font-size: 13px;margin: 5px auto;clear: both;font-weight: 500;position: relative;} msj2, .msjaudio2 {border: var(--borderzer);background: -webkit-linear-gradient(50deg, var(--color1), var(--color2), var(--color3));border-radius: 0px var(--radius) var(--radius) var(--radius);text-align: justify;float: left;padding: 15px;font-size: 13px;margin: 5px auto;clear: both;font-weight: 500;position: relative;} msj, .msjaudio {border: var(--borderzer);background:var(--back2);border-radius: var(--radius) 0px var(--radius) var(--radius);text-align: justify;float: right;padding: 15px;font-size: 13px;box-sizing: border-box;margin: 5px auto;clear: both;font-weight: 500;overflow:hidden;position: relative; a{font-weight:bold;text-decoration:underline dotted var(--color1);color:var(--color2);}}} @keyframes tilt-shaking{ 0% { transform: rotate(0deg); } 25% { transform: rotate(5deg); } 50% { transform: rotate(0eg); } 75% { transform: rotate(-5deg); } 100% { transform: rotate(0deg);}}
+
+allo {display: grid; gap: 15px; grid-template-columns: repeat(4, 1fr); height: 45px;}
+
+.header > allo > b > img {
+    max-width: 15px;
+    min-width: 15px;
+    margin-bottom: -2px;
+    background: initial;
+    padding: 0 !important;
+    border: none !important;
+    object-fit: contain;
+    height: 15px;
+    display: inline;
+}
+
+.mensajes{background: var(--bg4);}
+
+msjimg img, msjimg video {
+    max-height: 180px;
+    width: 100%;
+    display: flex;
+    object-fit: cover;
+    border: var(--borderzer);
+    background: var(--back2);
+    border-radius: var(--radius) 0px var(--radius) var(--radius);
+    text-align: justify;
+    float: right;
+    font-size: 13px;
+    box-sizing: border-box;
+    margin: 5px auto;
+    clear: both;
+    font-weight: 500;
+    overflow: hidden;
+    position: relative;
+    padding: 0;
+}
+
+msjimg2 img {
+    max-height: 180px;
+    width: 100%;
+    display: flex;
+    object-fit: cover;
+    border: var(--borderzer);
+    background: var(--back2);
+    border-radius: 0px var(--radius) var(--radius) var(--radius);
+    text-align: justify;
+    float: right;
+    font-size: 13px;
+    box-sizing: border-box;
+    margin: 5px auto;
+    clear: both;
+    font-weight: 500;
+    overflow: hidden;
+    position: relative;
+    padding: 0;
+}
+
+msj img, msj2 img {
+    max-width: 15px;
+    min-width: 15px;
+    margin-bottom: -3px;
+    background: initial;
+    padding: 0 !important;
+    border: none !important;
+    object-fit: contain;
+    height: 15px;
+    display: inline;
+}
+
+msj, allo b, .action b{color: var(--phonetext);}
+
+.action { text-transform: uppercase;
+    letter-spacing: 2px;
+    width: 100%;
+    display: inline-flex;
+    font-size: 8px;
+    justify-content: center;
+    align-items: center;
+    padding: 15px 0;}
+.action::before { content:'';display:block;height:1px;background-color:var(--color1);flex-grow:1;margin-right:18px; }
+.action::after { content:'';display:block;height:1px;background-color:var(--color1);flex-grow:1;margin-left:18px; }
+.action b img{max-width: 15px;
+    min-width: 15px;
+    margin-bottom: -4px;
+    background: initial;
+    padding: 0 !important;
+    border: none !important;
+    object-fit: contain;
+    height: 15px;
+  display: inline;}
+
+.ppmsj {
+    float: left;
+    border-radius: 150%;
+    width: 20px !important;
+    height: 20px !important;
+    max-width: 20px !important;
+    max-height: 20px !important;
+    object-fit: cover;
+    clear: both;
+    overflow: hidden;
+    position: absolute;
+    border: 1px solid var(--color3) !important;
+    outline: 1px solid var(--bg6);
+    left: 0;
+    bottom: 0;
+    margin-left: -7px;
+    margin-bottom: -7px;
+}
+
+voc {text-transform: none;font-size: 13px;font-weight: 500;color: var(--phonetext);display: flex;flex-wrap: wrap;justify-content: flex-end;text-align: justify;margin-top: 5px;padding-top: 10px;border-top: var(--borderzer);}
+
+msjaudio2:before{content: '';width: 50px;height: 25px;position: relative;mask: url(https://2img.net/i.imgur.com/hmV8fYJ.png);-webkit-mask: url(https://2img.net/i.imgur.com/hmV8fYJ.png);background: var(--bg1);display: block;margin-right: 10px;}
+
+msjaudio:before {content: '';width: 50px;height: 25px;position: relative;mask: url(https://2img.net/i.imgur.com/hmV8fYJ.png);-webkit-mask: url(https://2img.net/i.imgur.com/hmV8fYJ.png);background: var(--gradient2);display: block;margin-right: 10px;}
+
+
+
+.telefono0 {
+    margin: 0 auto;
+    width: auto;
+    padding: 10px;
+    color: var(--text);
+    font-family: var(--font3);
+    background: var(--transp9);
+    outline: var(--transp9);
+    border: none;
+    border-radius: 20px;
+    outline-offset: -1px;
+}
+
+.mensajes {
+    background: var(--transp11);
+}
+
+.telefono {
+    outline: 1px solid var(--transp9);
+    overflow: hidden;
+    border-radius: var(--radius);
+    border: none;
+}
+
+.header {
+    background: var(--transp12);
+    border-bottom: 1px solid var(--transp9);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.header {
+    b {
+        border-bottom:  1px solid var(--transp9);
+        text-transform: uppercase;
+        margin-bottom: 30px;
+        grid-column: 2 / 6;
+    }
+}
+
+.mensajes {
+    msj, .msjaudio {
+        outline: 1px solid var(--transp9);
+        background: var(--transp9);
+        border-radius: var(--radius) 0px var(--radius) var(--radius);
+        text-align: justify;
+        float: right;
+        padding: 15px;
+        font-size: 13px;
+        box-sizing: border-box;
+        margin: 5px auto;
+        clear: both;
+        font-weight: 500;
+        overflow: hidden;
+        position: relative;
+        border: none;
+        outline-offset: -1px;
+        color: var(--text2);
+    }
+}
+
+msjimg img, msjimg video {
+    max-height: 180px;
+    width: auto;
+    display: flex;
+    object-fit: cover;
+    border: none;
+    background: var(--transp9);
+    border-radius: var(--radius) 0px var(--radius) var(--radius);
+    text-align: justify;
+    float: right;
+    font-size: 13px;
+    box-sizing: border-box;
+    margin: 5px auto;
+    clear: both;
+    font-weight: 500;
+    overflow: hidden;
+    position: relative;
+    padding: 0;
+    outline: 1px solid var(--transp9);
+    outline-offset: -1px;
+}
+
+msjimg2 img, msjimg2 video{
+max-height: 180px;
+    width: auto;
+    display: flex;
+    object-fit: cover;
+    border: none;
+    background: var(--transp9);
+    outline-offset: -1px;
+    outline: 1px solid var(--transp9);
+    border-radius: 0px var(--radius) var(--radius) var(--radius);
+    text-align: justify;
+    float: left;
+    font-size: 13px;
+    box-sizing: border-box;
+    margin: 5px auto;
+    clear: both;
+    font-weight: 500;
+    overflow: hidden;
+    position: relative;
+    padding: 0;
+}
+
+voc {
+    text-transform: none;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--phonetext);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    text-align: justify;
+    margin-top: 5px;
+    padding-top: 10px;
+    border-top: 1px solid var(--transp9);
+}
+
+msjaudio {
+    border: none;
+    outline: 1px solid var(--transp9);
+    outline-offset: -1px;
+    background: var(--transp9);
+    border-radius: var(--radius) 0px var(--radius) var(--radius);
+    text-align: justify;
+    float: right;
+    padding: 15px;
+    font-size: 13px;
+    box-sizing: border-box;
+    margin: 5px auto;
+    clear: both;
+    font-weight: 800;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    color: var(--transp7);
+    font-size: 9px;
+    text-transform: uppercase;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+msjaudio2 {
+    border: none;
+    outline: 1px solid var(--transp9);
+    outline-offset: -1px;
+    background: -webkit-linear-gradient(50deg, var(--color1), var(--color2), var(--color3));
+    border-radius: 0px var(--radius) var(--radius) var(--radius);
+    text-align: left;
+    float: left;
+    padding: 15px;
+    font-size: 13px;
+    box-sizing: border-box;
+    margin: 5px auto;
+    clear: both;
+    font-weight: 800;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    color: var(--transp10);
+    font-size: 9px;
+    text-transform: uppercase;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+.mensajes {
+    msj2, .msjaudio2 {
+        border: none;
+        outline: 1px solid var(--transp9);
+        outline-offset: -1px;
+        background: -webkit-linear-gradient(50deg, var(--color1), var(--color2), var(--color3));
+        border-radius: 0px var(--radius) var(--radius) var(--radius);
+        text-align: justify;
+        float: left;
+        padding: 15px;
+        font-size: 13px;
+        margin: 5px auto;
+        clear: both;
+        font-weight: 500;
+        position: relative;
+    }
+}
+
+.ppmsj {
+    float: left;
+    border-radius: 150%;
+    width: 20px !important;
+    height: 20px !important;
+    max-width: 20px !important;
+    max-height: 20px !important;
+    object-fit: cover;
+    clear: both;
+    overflow: hidden;
+    position: absolute;
+    border: 1px solid var(--color3) !important;
+    outline: 1px solid var(--transp9);
+    left: 0;
+    bottom: 0;
+    margin-left: -7px;
+    margin-bottom: -7px;
+}
+
+msjaudio2:before {
+    content: '';
+    width: 50px;
+    height: 25px;
+    position: relative;
+    mask: url(https://2img.net/i.imgur.com/hmV8fYJ.png);
+    -webkit-mask: url(https://2img.net/i.imgur.com/hmV8fYJ.png);
+    background: var(--transp10);
+    display: block;
+    margin-right: 10px;
+  }
+
+.header {
+    img {
+        background: var(--gradient);
+        width: 50px;
+        height: 50px;
+        object-fit: cover;
+        display: flex;
+        border-radius: var(--radiusimgheader);
+        padding: 5px;
+        border: none;
+        outline: 1px solid var(--transp9);
+        outline-offset: -1px;
+        margin-top: -15px;
+        grid-column: 1 / 2;
+    }
+}
+
+/* ===== Correctif vocaux + espaces autour des balises ===== */
+msjaudio, msjaudio2{
+  display:flex !important;
+  flex-wrap:wrap !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  min-width:220px;
+  max-width:100%;
+  box-sizing:border-box !important;
+}
+msjaudio::before, msjaudio2::before{flex:0 0 auto;}
+msjaudio voc, msjaudio2 voc{
+  display:block !important;
+  flex:0 0 100% !important;
+  width:100% !important;
+  box-sizing:border-box !important;
+  text-align:justify !important;
+  text-transform:none !important;
+  font-size:13px !important;
+}
+.action > b{display:block !important;}
+
+/* vocal reçu : dégradé, icône sombre, durée estompée, retranscription claire */
+msjaudio2{
+  background:-webkit-linear-gradient(50deg, var(--color1), var(--color2), var(--color3)) !important;
+  background:linear-gradient(50deg, var(--color1), var(--color2), var(--color3)) !important;
+  color:var(--transp7) !important;
+  font-size:9px !important;
+  font-weight:800 !important;
+  text-transform:uppercase !important;
+  text-align:left !important;
+  border-radius:0px var(--radius) var(--radius) var(--radius) !important;
+  float:left !important;
+}
+msjaudio2::before{
+  background:var(--bg1) !important;
+  margin-right:10px !important;
+}
+msjaudio2 voc{
+  color:var(--phonetext) !important;
+  font-weight:500 !important;
+}
+`;
+
+function buildPhoneMarkup(){
+  const id = document.getElementById('f_id').value || 'nomdupersonnage';
+  const c1 = document.getElementById('f_c1').value;
+  const c2 = document.getElementById('f_c2').value;
+  const c3 = document.getElementById('f_c3').value;
+  const heure = document.getElementById('f_heure').value || '10:00';
+  const img = document.getElementById('f_img').value;
+  const prenom = shortcodeToImg(document.getElementById('f_prenom').value);
+  const bottomTxt = document.getElementById('f_bottom').value || 'type a message';
+  const messagesHtml = blocks.map(blockToHtml).join('');
+
+  return `<div id="${id}"><div class="telefono0"><div class="telefono"><div class="header"><top><left><i class="fa-duotone fa-solid fa-bell" aria-hidden="true"></i></left>${heure}<right><i class="fa-duotone fa-solid fa-wifi-weak" aria-hidden="true"></i></right></top><allo><img src="${img}"><b>${prenom}</b></allo></div><div class="mensajes">${messagesHtml}</div><div class="bottom"><i class="fa-duotone fa-solid fa-microphone" aria-hidden="true"></i> <txt>${bottomTxt}</txt></div></div></div></div>
+<style>#${id}{--color1: ${c1}; --color2: ${c2}; --color3: ${c3}; --gradient: linear-gradient(90deg, var(--color1), var(--color2)); --gradient2: linear-gradient(90deg, var(--color2), var(--color3));}</style>`;
+}
+
+// Version claire du forum : appliquée à l'APERÇU seulement. --text reste blanc (whitesmoke, défini dans BASE_PHONE_CSS).
+// Le code généré ne contient aucune de ces variables : c'est le forum qui les fournit.
+const PREVIEW_LIGHT_ROOT = `:root{
+  --transp7:#00000026;
+  --transp9:rgb(255 255 255 / 24%);
+  --transp10:rgb(255 255 255 / 60%);
+  --transp11:rgb(255 255 255 / 15%);
+  --transp12:rgb(255 255 255 / 4%);
+}`;
+// Règles réelles du forum : textes en --text ; vocal envoyé (durée, icône, retranscription) en --transp7,
+// vocal reçu (durée, icône, retranscription) en --transp10.
+// --phonetext et --text2 n'existent pas sur le forum : ici, ce sont de simples alias de --text.
+const PREVIEW_FORUM_CSS = `:root{--phonetext:var(--text);--text2:var(--text);}
+msjaudio, msjaudio voc{color:var(--transp7) !important;}
+msjaudio::before{background:var(--transp7) !important;}
+msjaudio2, msjaudio2 voc{color:var(--transp10) !important;}
+msjaudio2::before{background:var(--transp10) !important;}`;
+
+function renderPreview(){
+  const frame = document.getElementById('pv_frame');
+  frame.onload = () => {
+    try{
+      const h = frame.contentDocument.body.scrollHeight;
+      frame.style.height = h + 'px';
+    }catch(e){}
+  };
+  frame.srcdoc = `<!DOCTYPE html><html><head><meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;background:transparent;}
+body{padding:2px 0;}
+:root{
+  --text2:#f1ecf5;
+  --phonetext:#f1ecf5;
+  --font3:'Poppins', sans-serif;
+  --bg3:#171219;
+  --back2:#221c29;
+  --borderzer:1px solid rgba(255,255,255,0.08);
+  --bg1:#171219;
+  --bg4:#171219;
+  --bg6:rgba(255,255,255,0.08);
+  --transp7:rgba(241,236,245,0.7);
+  --transp9:rgba(255,255,255,0.08);
+  --transp10:rgba(255,255,255,0.55);
+  --transp11:#14101a;
+  --transp12:rgba(255,255,255,0.04);
+}
+${BASE_PHONE_CSS}
+${PREVIEW_FORUM_CSS}
+${PREVIEW_LIGHT_ROOT}
+:root{--widthtlf:calc(100% - 20px);--heightmensajes:400px;}
+.tw, tw{filter:blur(6px) !important;text-transform:none !important;transition-duration:250ms;display:initial;}
+.tw:hover, tw:hover{filter:blur(0px) !important;transition-duration:250ms;}
+msjimg .tw, msjimg2 .tw{filter:blur(20px) !important;}
+msjimg .tw:hover, msjimg2 .tw:hover{filter:blur(0px) !important;}
+msjimg .tw{clip-path:inset(0 round var(--radius) 0 var(--radius) var(--radius));}
+msjimg2 .tw{clip-path:inset(0 round 0 var(--radius) var(--radius) var(--radius));}
+</style>
+</head><body>${buildPhoneMarkup()}</body></html>`;
+}
+
+// ---------- GENERATION DU CODE ----------
+const output = document.getElementById('output');
+
+// Média flouté : la classe tw va directement sur <img>/<video>. Le flou (20px) et la découpe
+// arrondie sont gérés par le CSS du forum (copie dans l'aperçu ci-dessous).
+function twAttr(d){ return d.tw ? ' class="tw"' : ''; }
+
+
+function blockToHtml(b){
+  const d = b.data;
+  if(b.type==='action'){
+    return `<div class="action"><b>${shortcodeToImg(d.text)}</b></div>`;
+  }
+  if(b.type==='msg_sent'){
+    return `<msj>${shortcodeToImg(d.text)}</msj>`;
+  }
+  if(b.type==='msg_received'){
+    return `<msj2>${shortcodeToImg(d.text)}</msj2>`;
+  }
+  if(b.type==='img_sent'){
+    return `<msjimg><img src="${d.url}"${twAttr(d)}></msjimg>`;
+  }
+  if(b.type==='img_received'){
+    return `<msjimg2><img src="${d.url}"${twAttr(d)}></msjimg2>`;
+  }
+  if(b.type==='video_sent'){
+    return `<msjimg><video src="${d.url}"${twAttr(d)} controls style="cursor: pointer;"></video></msjimg>`;
+  }
+  if(b.type==='video_received'){
+    return `<msjimg2><video src="${d.url}"${twAttr(d)} controls style="cursor: pointer;"></video></msjimg2>`;
+  }
+  if(b.type==='audio_sent'){
+    return `<msjaudio>${d.duration}<voc>${d.transcript}</voc></msjaudio>`;
+  }
+  if(b.type==='audio_received'){
+    return `<msjaudio2>${d.duration}<voc>${d.transcript}</voc></msjaudio2>`;
+  }
+  return '';
+}
+
+function renderCode(){
+  const id = document.getElementById('f_id').value || 'nomdupersonnage';
+  const c1 = document.getElementById('f_c1').value;
+  const c2 = document.getElementById('f_c2').value;
+  const c3 = document.getElementById('f_c3').value;
+  const heure = document.getElementById('f_heure').value || '10:00';
+  const img = document.getElementById('f_img').value;
+  const prenom = shortcodeToImg(document.getElementById('f_prenom').value);
+  const bottomTxt = document.getElementById('f_bottom').value || 'type a message';
+
+  const messagesHtml = blocks.map(blockToHtml).join('');
+
+  const code = `<div id="${id}"><div class="telefono0"><div class="telefono"><div class="header"><top><left><a href="https://codepen.io/spencerjacket" title="by spencerjacket @ codepen"><i class="fa-duotone fa-solid fa-bell"></i></a></left>${heure}<right><i class="fa-duotone fa-solid fa-wifi-weak"></i></right></top><allo><img src="${img}"><b>${prenom}</b></allo></div><div class="mensajes">${messagesHtml}</div><div class="bottom"><i class="fa-duotone fa-solid fa-microphone"></i> <txt>${bottomTxt}</txt></div></div></div></div>
+<script src="https://kit.fontawesome.com/861f1891b3.js" crossorigin="anonymous"><\/script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+<style>#${id}{--color1: ${c1}; --color2: ${c2}; --color3: ${c3}; --gradient: linear-gradient(90deg, var(--color1), var(--color2)); --gradient2: linear-gradient(90deg, var(--color2), var(--color3));}</style>`;
+
+  output.value = code;
+}
+
+function renderAll(){
+  renderBlocks();
+  renderPreview();
+  renderCode();
+}
+
+// ---------- SAUVEGARDE DES RÉGLAGES DANS LES COOKIES ----------
+// Seuls les réglages (identité, couleurs, heure, photo, prénom, texte du bas) sont
+// sauvegardés — jamais les blocs de la conversation, qui restent volontairement
+// remis à zéro à chaque visite.
+const PERSISTED_FIELDS = ['f_id','f_c1','f_c2','f_c3','f_heure','f_img','f_prenom','f_bottom'];
+const COOKIE_PREFIX = 'fiche_';
+const COOKIE_DAYS = 365;
+
+function setCookie(name, value, days){
+  const expires = new Date(Date.now() + days*24*60*60*1000).toUTCString();
+  document.cookie = `${COOKIE_PREFIX}${name}=${encodeURIComponent(value)}; expires=${expires}; path=/; SameSite=Lax`;
+}
+
+function getCookie(name){
+  const match = document.cookie.match(new RegExp('(?:^|; )' + COOKIE_PREFIX + name + '=([^;]*)'));
+  return match ? decodeURIComponent(match[1]) : null;
+}
+
+function saveSettingsToCookies(){
+  PERSISTED_FIELDS.forEach(id=>{
+    const el = document.getElementById(id);
+    if(el) setCookie(id, el.value, COOKIE_DAYS);
+  });
+}
+
+function restoreSettingsFromCookies(){
+  PERSISTED_FIELDS.forEach(id=>{
+    const el = document.getElementById(id);
+    if(!el) return;
+    const val = getCookie(id);
+    if(val !== null && val !== '') el.value = val;
+  });
+}
+
+// listeners globaux réglages
+PERSISTED_FIELDS.forEach(id=>{
+  document.getElementById(id).addEventListener('input', ()=>{ saveSettingsToCookies(); renderPreview(); renderCode(); });
+});
+
+// ---------- COPIE DU CODE + ALERTE HEURE INCHANGÉE ----------
+// Enregistre l'heure telle qu'elle était lors de la dernière copie. Si on copie
+// à nouveau sans avoir touché au champ "Heure affichée" entre-temps, on prévient
+// (on copie quand même, on ne bloque jamais l'action).
+let lastCopiedHeure = null;
+
+document.getElementById('copyBtn').addEventListener('click', ()=>{
+  const heureNow = document.getElementById('f_heure').value;
+  if(lastCopiedHeure !== null && heureNow === lastCopiedHeure){
+    showToast("T'as pas changé l'heure depuis la dernière copie !", true);
+  }
+  output.select();
+  navigator.clipboard.writeText(output.value).then(()=>{
+    const btn = document.getElementById('copyBtn');
+    btn.textContent = 'Copié ✓';
+    btn.classList.add('copied');
+    setTimeout(()=>{ btn.textContent='Copier le code'; btn.classList.remove('copied'); }, 1800);
+    lastCopiedHeure = heureNow;
+  });
+});
+
+// ---------- PRESETS DE PERSONNAGE ----------
+// Un preset regroupe l'identité du fil (nom + couleurs) et le correspondant
+// (photo, prénom, texte du bas) — jamais l'heure, ni les blocs de conversation.
+// Stockés en localStorage (contrairement aux réglages courants qui restent en cookies),
+// pour ne jamais s'effacer et pouvoir en garder autant qu'on veut.
+const PRESET_FIELDS = ['f_id','f_c1','f_c2','f_c3','f_img','f_prenom','f_bottom'];
+const PRESETS_KEY = 'fiche_presets_v1';
+
+function loadPresetsStore(){
+  try{
+    return JSON.parse(localStorage.getItem(PRESETS_KEY)) || {};
+  }catch(e){ return {}; }
+}
+function savePresetsStore(store){
+  localStorage.setItem(PRESETS_KEY, JSON.stringify(store));
+}
+function refreshPresetSelect(selectedName){
+  const store = loadPresetsStore();
+  const select = document.getElementById('presetSelect');
+  const names = Object.keys(store).sort((a,b)=>a.localeCompare(b,'fr'));
+  select.innerHTML = '<option value="">— Choisir un preset —</option>'
+    + names.map(n=>`<option value="${escapeAttr(n)}">${escapeHtml(n)}</option>`).join('');
+  if(selectedName && names.includes(selectedName)) select.value = selectedName;
+}
+
+document.getElementById('presetSaveBtn').addEventListener('click', ()=>{
+  const current = document.getElementById('presetSelect').value;
+  const name = (prompt('Nom du preset (ex: nom du personnage) :', current || '') || '').trim();
+  if(!name) return;
+  const store = loadPresetsStore();
+  const data = {};
+  PRESET_FIELDS.forEach(id=>{ data[id] = document.getElementById(id).value; });
+  store[name] = data;
+  savePresetsStore(store);
+  refreshPresetSelect(name);
+  showToast(`Preset "${name}" enregistré ✓`);
+});
+
+document.getElementById('presetLoadBtn').addEventListener('click', ()=>{
+  const name = document.getElementById('presetSelect').value;
+  if(!name){ showToast("Choisis d'abord un preset dans la liste."); return; }
+  const store = loadPresetsStore();
+  const data = store[name];
+  if(!data) return;
+  PRESET_FIELDS.forEach(id=>{
+    if(data[id] !== undefined) document.getElementById(id).value = data[id];
+  });
+  saveSettingsToCookies();
+  renderAll();
+  showToast(`Preset "${name}" chargé ✓`);
+});
+
+document.getElementById('presetDeleteBtn').addEventListener('click', ()=>{
+  const name = document.getElementById('presetSelect').value;
+  if(!name){ showToast("Choisis d'abord un preset dans la liste."); return; }
+  if(!confirm(`Supprimer le preset "${name}" ?`)) return;
+  const store = loadPresetsStore();
+  delete store[name];
+  savePresetsStore(store);
+  refreshPresetSelect();
+  showToast(`Preset "${name}" supprimé`);
+});
+
+
+refreshPresetSelect();
+restoreSettingsFromCookies();
+renderAll();
+
+// ---------- APERCU REPLIABLE (mobile) ----------
+// Ouvert par défaut sur grand écran, fermé par défaut sur mobile pour ne pas
+// surcharger l'écran. L'utilisateur peut le rouvrir en tapant dessus à tout moment.
+const previewDetails = document.getElementById('previewDetails');
+let previewUserTouched = false;
+previewDetails.addEventListener('toggle', () => {
+  previewUserTouched = true;
+  if(previewDetails.open) renderPreview();
+});
+function syncPreviewDefault(){
+  if(previewUserTouched) return;
+  previewDetails.open = !window.matchMedia('(max-width: 640px)').matches;
+}
+window.addEventListener('resize', syncPreviewDefault);
+syncPreviewDefault();
+</script>
+
+<style>.telefono0 {
+    margin: 0 auto;
+    width: var(--widthtlf);
+    padding: 10px;
+    color: var(--text);
+    font-family: var(--font3);
+    background: var(--transp9);
+    outline: var(--transp9);
+    border: none;
+    border-radius: 20px;
+    outline-offset: -1px;
+}
+
+.mensajes {
+    background: var(--transp11);
+}
+
+.telefono {
+    outline: 1px solid var(--transp9);
+    overflow: hidden;
+    border-radius: var(--radius);
+    border: none;
+}
+
+.header {
+    background: var(--transp12);
+    border-bottom: 1px solid var(--transp9);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.header {
+    b {
+        border-bottom:  1px solid var(--transp9);
+        text-transform: uppercase;
+        margin-bottom: 30px;
+        grid-column: 2 / 6;
+    }
+}
+
+.mensajes {
+    msj, .msjaudio {
+        outline: 1px solid var(--transp9);
+        background: var(--transp9);
+        border-radius: var(--radius) 0px var(--radius) var(--radius);
+        text-align: justify;
+        float: right;
+        padding: 15px;
+        font-size: 13px;
+        box-sizing: border-box;
+        margin: 5px auto;
+        clear: both;
+        font-weight: 500;
+        overflow: hidden;
+        position: relative;
+        border: none;
+        outline-offset: -1px;
+        color: var(--text2);
+    }
+}
+
+msjimg img, msjimg video {
+    max-height: 180px;
+    width: auto;
+    display: flex;
+    object-fit: cover;
+    border: none;
+    background: var(--transp9);
+    border-radius: var(--radius) 0px var(--radius) var(--radius);
+    text-align: justify;
+    float: right;
+    font-size: 13px;
+    box-sizing: border-box;
+    margin: 5px auto;
+    clear: both;
+    font-weight: 500;
+    overflow: hidden;
+    position: relative;
+    padding: 0;
+    outline: 1px solid var(--transp9);
+    outline-offset: -1px;
+}
+
+msjimg2 img, msjimg2 video{
+max-height: 180px;
+    width: auto;
+    display: flex;
+    object-fit: cover;
+    border: none;
+    background: var(--transp9);
+    outline-offset: -1px;
+    outline: 1px solid var(--transp9);
+    border-radius: 0px var(--radius) var(--radius) var(--radius);
+    text-align: justify;
+    float: left;
+    font-size: 13px;
+    box-sizing: border-box;
+    margin: 5px auto;
+    clear: both;
+    font-weight: 500;
+    overflow: hidden;
+    position: relative;
+    padding: 0;
+}
+
+voc {
+    text-transform: none;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--phonetext);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    text-align: justify;
+    margin-top: 5px;
+    padding-top: 10px;
+    border-top: 1px solid var(--transp9);
+}
+
+msjaudio {
+    border: none;
+    outline: 1px solid var(--transp9);
+    outline-offset: -1px;
+    background: var(--transp9);
+    border-radius: var(--radius) 0px var(--radius) var(--radius);
+    text-align: justify;
+    float: right;
+    padding: 15px;
+    font-size: 13px;
+    box-sizing: border-box;
+    margin: 5px auto;
+    clear: both;
+    font-weight: 800;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    color: var(--transp7);
+    font-size: 9px;
+    text-transform: uppercase;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+msjaudio2 {
+    border: none;
+    outline: 1px solid var(--transp9);
+    outline-offset: -1px;
+    background: -webkit-linear-gradient(50deg, var(--color1), var(--color2), var(--color3));
+    border-radius: 0px var(--radius) var(--radius) var(--radius);
+    text-align: left;
+    float: left;
+    padding: 15px;
+    font-size: 13px;
+    box-sizing: border-box;
+    margin: 5px auto;
+    clear: both;
+    font-weight: 800;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    color: var(--transp10);
+    font-size: 9px;
+    text-transform: uppercase;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+.mensajes {
+    msj2, .msjaudio2 {
+        border: none;
+        outline: 1px solid var(--transp9);
+        outline-offset: -1px;
+        background: -webkit-linear-gradient(50deg, var(--color1), var(--color2), var(--color3));
+        border-radius: 0px var(--radius) var(--radius) var(--radius);
+        text-align: justify;
+        float: left;
+        padding: 15px;
+        font-size: 13px;
+        margin: 5px auto;
+        clear: both;
+        font-weight: 500;
+        position: relative;
+    }
+}
+
+.ppmsj {
+    float: left;
+    border-radius: 150%;
+    width: 20px !important;
+    height: 20px !important;
+    max-width: 20px !important;
+    max-height: 20px !important;
+    object-fit: cover;
+    clear: both;
+    overflow: hidden;
+    position: absolute;
+    border: 1px solid var(--color3) !important;
+    outline: 1px solid var(--transp9);
+    left: 0;
+    bottom: 0;
+    margin-left: -7px;
+    margin-bottom: -7px;
+}
+
+msjaudio2:before {
+    content: '';
+    width: 50px;
+    height: 25px;
+    position: relative;
+    mask: url(https://2img.net/i.imgur.com/hmV8fYJ.png);
+    -webkit-mask: url(https://2img.net/i.imgur.com/hmV8fYJ.png);
+    background: var(--transp10);
+    display: block;
+    margin-right: 10px;
+  }
+
+.header {
+    img {
+        background: var(--gradient);
+        width: 50px;
+        height: 50px;
+        object-fit: cover;
+        display: flex;
+        border-radius: var(--radiusimgheader);
+        padding: 5px;
+        border: none;
+        outline: 1px solid var(--transp9);
+        outline-offset: -1px;
+        margin-top: -15px;
+        grid-column: 1 / 2;
+    }
+}</style>
+</body>
+</html>
